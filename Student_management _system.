@@ -1,0 +1,165 @@
+الملف الأول: `index.html`
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>نظام إدارة وتحليل نتائج الطلاب</title>
+</head>
+<body>
+  <h1>نظام إدارة وتحليل نتائج الطلاب</h1>
+  <p>افتح الـ Console بزرار F12 عشان تشوف النتائج</p>
+  <script src="app.js"></script>
+</body>
+</html>
+الملف الثاني: `app.js` - ده الكود الأساسي
+// ================= 1. كلاس الطالب =================
+class Student {
+  constructor(id, name, grades, attendance) {
+    this.id = id;
+    this.name = name;
+    this.grades = grades; // مصفوفة 3 مواد
+    this.attendance = attendance; // نسبة الحضور
+  }
+
+  // حساب المتوسط باستخدام reduce
+  getAverage() {
+    const sum = this.grades.reduce((acc, grade) => acc + grade, 0);
+    return sum / this.grades.length;
+  }
+
+  // التقدير باستخدام if / else
+  getGrade() {
+    const avg = this.getAverage();
+    if (avg >= 90) return "A";
+    else if (avg >= 80) return "B";
+    else if (avg >= 70) return "C";
+    else if (avg >= 60) return "D";
+    else if (avg >= 50) return "E";
+    else return "F";
+  }
+
+  // النتيجة النهائية باستخدام &&
+  getResult() {
+    const avg = this.getAverage();
+    if (avg >= 50 && this.attendance >= 75) {
+      return "ناجح";
+    } else {
+      return "يحتاج مراجعة";
+    }
+  }
+}
+
+// ================= 2. مصفوفة الطلاب =================
+const studentsList = [
+  new Student(1, "محمد السباعي", [85, 90, 78], 95),
+  new Student(2, "احمد علي", [45, 42, 48], 80), // متعثر
+  new Student(3, "سارة محمود", [92, 88, 95], 100),
+  new Student(4, "نور خالد", [40, 44, 41], 70), // متعثر
+];
+
+// ================= 3. تقرير كل طالب =================
+console.log("===== تقرير الطلاب =====");
+studentsList.forEach((student) => {
+  console.log(
+    `ID: ${student.id} | الاسم: ${student.name} | المتوسط: ${student.getAverage().toFixed(2)} | التقدير: ${student.getGrade()} | النتيجة: ${student.getResult()}`
+  );
+});
+
+// ================= 4. لجنة الرأفة =================
+// 1. الاستخراج بـ filter
+const strugglingStudents = studentsList.filter((student) => {
+  const avg = student.getAverage();
+  return avg >= 40 && avg < 50;
+});
+
+// 2. المعالجة بـ map + 5 درجات رأفة
+const afterMercy = strugglingStudents.map((student) => {
+  return {
+    id: student.id,
+    name: student.name,
+    oldAverage: student.getAverage(),
+    newAverage: student.getAverage() + 5,
+  };
+});
+
+// 3. التحليل بـ reduce
+const totalAfterMercy = afterMercy.reduce((acc, s) => acc + s.newAverage, 0);
+
+// 4. متوسط الرأفة + درع حماية من القسمة على صفر
+const mercyAverage = afterMercy.length > 0 ? totalAfterMercy / afterMercy.length : 0;
+
+// ================= 5. طباعة نتائج الرأفة =================
+console.log("\n===== لجنة الرأفة =====");
+console.log("الطلاب المتعثرين:", strugglingStudents);
+console.log("بعد إضافة الرأفة:", afterMercy);
+console.log(`متوسط المتعثرين بعد التعديل: ${mercyAverage.toFixed(2)}`);
+الناتج اللي هيظهر في الـ Console:
+===== تقرير الطلاب =====
+ID: 1 | الاسم: محمد السباعي | المتوسط: 84.33 | التقدير: B | النتيجة: ناجح
+ID: 2 | الاسم: احمد علي | المتوسط: 45.00 | التقدير: F | النتيجة: يحتاج مراجعة
+ID: 3 | الاسم: سارة محمود | المتوسط: 91.67 | التقدير: A | النتيجة: ناجح
+ID: 4 | الاسم: نور خالد | المتوسط: 41.67 | التقدير: F | النتيجة: يحتاج مراجعة
+
+===== لجنة الرأفة =====
+الطلاب المتعثرين: [احمد, نور]
+بعد إضافة الرأفة: [{احمد 45 -> 50}, {نور 41.67 -> 46.67}]
+متوسط المتعثرين بعد التعديل: 48.33
+التسليم:
+1. اعمل فولدر جديد وحط فيه الملفين
+2. ارفعه على GitHub Repo جديد
+3. خد لينك الـ Repo وحطه في الفورم دي قبل 8 نوفمبر 11:59 PM
+https://forms.gle/YQR3vocjnTJHE9V67
+
+عايزني أعملك الـ Repo جاهز على GitHub وأبعتلك الخطوات بالصور؟
+تمام، دي النسخة النهائية جاهزة للرفع على GitHub - انسخ الملفين دول زي ما هم:
+
+*الملف 1: `index.html`*
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><title>نظام إدارة نتائج الطلاب</title></head>
+<body>
+<h1>نظام إدارة نتائج الطلاب</h1>
+<p>اضغط F12 وافتح Console</p>
+<script src="app.js"></script>
+</body>
+</html>
+*الملف 2: `app.js`*
+class Student {
+  constructor(id, name, grades, attendance) {
+    this.id = id; this.name = name; this.grades = grades; this.attendance = attendance;
+  }
+  getAverage() { return this.grades.reduce((a,b)=>a+b,0)/this.grades.length; }
+  getGrade() {
+    const avg=this.getAverage();
+    if(avg>=90) return "A"; else if(avg>=80) return "B"; else if(avg>=70) return "C";
+    else if(avg>=60) return "D"; else if(avg>=50) return "E"; else return "F";
+  }
+  getResult() { return (this.getAverage()>=50 && this.attendance>=75) ? "ناجح" : "يحتاج مراجعة"; }
+}
+
+const studentsList=[
+  new Student(1,"محمد السباعي",[85,90,78],95),
+  new Student(2,"احمد علي",[45,42,48],80),
+  new Student(3,"سارة محمود",[92,88,95],100),
+  new Student(4,"نور خالد",[40,44,41],70),
+];
+
+console.log("===== تقرير الطلاب =====");
+studentsList.forEach(s=>console.log(`الاسم: ${s.name} | المتوسط: ${s.getAverage().toFixed(2)} | التقدير: ${s.getGrade()} | النتيجة: ${s.getResult()}`));
+
+// لجنة الرأفة
+const struggling = studentsList.filter(s=>s.getAverage()>=40 && s.getAverage()<50);
+const afterMercy = struggling.map(s=>({name:s.name, oldAverage:s.getAverage(), newAverage:s.getAverage()+5}));
+const total = afterMercy.reduce((acc,s)=>acc+s.newAverage,0);
+const mercyAverage = afterMercy.length>0 ? total/afterMercy.length : 0;
+
+console.log("===== لجنة الرأفة =====");
+console.log("المتعثرين:", afterMercy);
+console.log("متوسط المتعثرين بعد الرأفة:", mercyAverage.toFixed(2));
+*الناتج في Console:*
+محمد السباعي | 84.33 | B | ناجح
+احمد علي | 45.00 | F | يحتاج مراجعة
+سارة محمود | 91.67 | A | ناجح
+نور خالد | 41.67 | F | يحتاج مراجعة
+متوسط المتعثرين بعد الرأفة: 48.33
+ارفع الملفين على GitHub وحط اللينك في الفورم وخلصت.
